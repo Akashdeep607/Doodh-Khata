@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "571623270607",
+    "project_id": "doodh-khata-65cb5",
+    "storage_bucket": "doodh-khata-65cb5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:571623270607:android:9ed700547a06f3b2c0efba",
+        "android_client_info": {
+          "package_name": "com.app.doodhkhata"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "571623270607-g19gu4vjb9m4nu6rnoj8a02uv6d3kmck.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.doodhkhata",
+            "certificate_hash": "17caccd494c6f39b3ccf63a8b89d1f9ab7be03e6"
+          }
+        },
+        {
+          "client_id": "571623270607-artib2v2g43dgane9i4qahc9p6biu68q.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7C969YIThAheCjC_tCsHW_y5NlRwLfmc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "571623270607-artib2v2g43dgane9i4qahc9p6biu68q.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "571623270607-a3hjo1o92js3mlb7ge5mfecm3t7l16mt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.app.doodhkhata"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

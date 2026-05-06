@@ -1,0 +1,50 @@
+// Translation key constants — use with .tr extension from GetX.
+// e.g. Text(AppStrings.appName.tr)
+class AppStrings {
+  static const String appName = 'app_name';
+  static const String trackMilkDelivery = 'track_milk_delivery';
+  static const String signInWithGoogle = 'sign_in_google';
+  static const String signInFailed = 'sign_in_failed';
+  static const String signInCancelled = 'sign_in_cancelled';
+  static const String home = 'home';
+  static const String settings = 'settings';
+  static const String logout = 'logout';
+  static const String addRecord = 'add_record';
+  static const String editRecord = 'edit_record';
+  static const String save = 'save';
+  static const String update = 'update';
+  static const String cancel = 'cancel';
+  static const String delete = 'delete';
+  static const String yes = 'yes';
+  static const String no = 'no';
+  static const String date = 'date';
+  static const String liters = 'liters';
+  static const String pricePerLiter = 'price_per_liter';
+  static const String total = 'total';
+  static const String totalLiters = 'total_liters';
+  static const String totalAmount = 'total_amount';
+  static const String enterLiters = 'enter_liters';
+  static const String enterPrice = 'enter_price';
+  static const String noRecords = 'no_records';
+  static const String noMonths = 'no_months';
+  static const String noRecordsForYear = 'no_records_for_year';
+  static const String exportPdf = 'export_pdf';
+  static const String deleteConfirm = 'delete_confirm';
+  static const String actionUndone = 'action_undone';
+  static const String savedSuccessfully = 'saved_successfully';
+  static const String deletedSuccessfully = 'deleted_successfully';
+  static const String errorOccurred = 'error_occurred';
+  static const String recordUpdated = 'record_updated';
+  static const String milkAdded = 'milk_added';
+  static const String holdToEdit = 'hold_to_edit';
+  static const String validLiters = 'valid_liters';
+  static const String validPrice = 'valid_price';
+  static const String validPriceSettings = 'valid_price_settings';
+  static const String defaultPrice = 'default_price';
+  static const String language = 'language';
+  static const String selectLanguage = 'select_language';
+  static const String milkRecord = 'milk_record';
+  static const String summary = 'summary';
+  static const String milkUpdatedFor = 'milk_updated_for';
+  static const String milkAddedFor = 'milk_added_for';
+}
