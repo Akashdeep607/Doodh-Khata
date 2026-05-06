@@ -60,4 +60,14 @@ class TrKeys {
   static const noInternet = 'no_internet';
   static const noInternetMessage = 'no_internet_message';
   static const tryAgain = 'try_again';
+  // TTS
+  static const ttsAddGreeting = 'tts_add_greeting';
+  static const ttsEditGreeting = 'tts_edit_greeting';
+  static const ttsLitersSelected = 'tts_liters_selected';
+  static const ttsRecordSaved = 'tts_record_saved';
+  static const ttsRecordUpdated = 'tts_record_updated';
+  static const ttsLitersMissing = 'tts_liters_missing';
+  static const ttsDateMissing = 'tts_date_missing';
+  static const dateAlreadyExists = 'date_already_exists';
+  static const ttsDateExists = 'tts_date_exists';
 }

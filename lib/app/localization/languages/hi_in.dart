@@ -50,4 +50,14 @@ const Map<String, String> hiIN = {
   'no_internet': 'इंटरनेट कनेक्शन नहीं',
   'no_internet_message': 'कृपया अपना कनेक्शन जांचें और पुनः प्रयास करें।',
   'try_again': 'पुनः प्रयास करें',
+  // TTS
+  'tts_add_greeting': 'आज आपने कितना दूध लिया?',
+  'tts_edit_greeting': 'आइए अपना दूध रिकॉर्ड अपडेट करें।',
+  'tts_liters_selected': '@liters लीटर',
+  'tts_record_saved': 'दूध का रिकॉर्ड सफलतापूर्वक जोड़ा गया।',
+  'tts_record_updated': 'दूध का रिकॉर्ड सफलतापूर्वक अपडेट किया गया।',
+  'tts_liters_missing': 'कृपया दूध की मात्रा लीटर में चुनें।',
+  'tts_date_missing': 'कृपया सहेजने से पहले तारीख़ चुनें।',
+  'date_already_exists': 'इस तारीख़ का रिकॉर्ड पहले से मौजूद है',
+  'tts_date_exists': 'इस तारीख़ का रिकॉर्ड पहले से जोड़ा जा चुका है। कृपया कोई और तारीख़ चुनें।',
 };

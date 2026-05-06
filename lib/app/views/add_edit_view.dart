@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../constants/app_colors.dart';
-import '../../constants/app_strings.dart';
-import '../../controllers/add_edit_controller.dart';
-import '../../helpers/date_helper.dart';
-import '../../widgets/liter_selector.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_strings.dart';
+import '../controllers/add_edit_controller.dart';
+import '../helpers/date_helper.dart';
+import '../widgets/liter_selector.dart';
 
 class AddEditView extends GetView<AddEditController> {
   const AddEditView({super.key});
@@ -57,6 +57,7 @@ class AddEditView extends GetView<AddEditController> {
               hint: '60.0',
               prefix: '₹',
               suffix: '/L',
+              readOnly: true,
             ),
             const SizedBox(height: 24),
             _TotalDisplay(controller: controller),
@@ -127,13 +128,21 @@ class _InputField extends StatelessWidget {
   final String hint;
   final String? prefix;
   final String? suffix;
-
-  const _InputField({required this.controller, required this.label, required this.hint, this.prefix, this.suffix});
+final bool readOnly;
+  const _InputField({
+    required this.controller,
+    required this.label,
+    required this.hint,
+    this.prefix,
+    this.suffix,
+    this.readOnly = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
+      readOnly: readOnly,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
       decoration: InputDecoration(
         labelText: label,
@@ -216,7 +225,8 @@ class _SaveButton extends StatelessWidget {
                   child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                 )
               : Text(
-                  controller.isEditing.value ? AppStrings.update.tr : AppStrings.save.tr,
+                  // controller.isEditing.value ? AppStrings.update.tr : AppStrings.save.tr,
+                  "OK",
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                 ),
         ),

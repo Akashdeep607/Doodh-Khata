@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../constants/app_colors.dart';
-import '../../constants/app_strings.dart';
-import '../../controllers/home_controller.dart';
-import '../../localization/translation_keys.dart';
-import '../../widgets/month_card.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_strings.dart';
+import '../controllers/home_controller.dart';
+import '../localization/translation_keys.dart';
+import '../widgets/month_card.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});

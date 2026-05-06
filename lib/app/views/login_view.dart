@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../constants/app_colors.dart';
-import '../../constants/app_strings.dart';
-import '../../controllers/auth_controller.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_strings.dart';
+import '../controllers/auth_controller.dart';
 
 class LoginView extends GetView<AuthController> {
   const LoginView({super.key});

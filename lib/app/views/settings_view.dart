@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../constants/app_colors.dart';
-import '../../constants/app_strings.dart';
-import '../../controllers/settings_controller.dart';
-import '../../localization/translation_keys.dart';
-import '../../services/locale_service.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_strings.dart';
+import '../controllers/settings_controller.dart';
+import '../localization/translation_keys.dart';
+import '../services/locale_service.dart';
 
 class SettingsView extends GetView<SettingsController> {
   const SettingsView({super.key});
@@ -151,7 +151,7 @@ class SettingsView extends GetView<SettingsController> {
                           height: 24,
                           child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                         )
-                      : Text(AppStrings.save.tr, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                      : Text("OK", style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                 ),
               ),
               const SizedBox(height: 12),

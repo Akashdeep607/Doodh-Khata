@@ -6,11 +6,13 @@ import '../localization/translation_keys.dart';
 import '../models/milk_entry_model.dart';
 import '../models/month_model.dart';
 import '../services/firestore_service.dart';
+import '../services/tts_service.dart';
 import 'auth_controller.dart';
 
 class AddEditController extends GetxController {
   final FirestoreService _firestoreService = FirestoreService();
   final AuthController _authController = Get.find<AuthController>();
+  TtsService get _tts => Get.find<TtsService>();
 
   final TextEditingController literController = TextEditingController();
   final TextEditingController priceController = TextEditingController();
@@ -39,6 +41,15 @@ class AddEditController extends GetxController {
     _loadDisabledDates();
     literController.addListener(_onLiterTextChanged);
     priceController.addListener(_onPriceTextChanged);
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+    final greeting = isEditing.value
+        ? TrKeys.ttsEditGreeting.tr
+        : TrKeys.ttsAddGreeting.tr;
+    _tts.speak(greeting);
   }
 
   void _parseArguments() {
@@ -82,6 +93,12 @@ class AddEditController extends GetxController {
       if (_existingEntry != null) {
         _disabledDates.remove(_dateKey(_existingEntry!.date));
       }
+      // Auto-shift the default date if it's already taken
+      if (!isEditing.value &&
+          _disabledDates.contains(_dateKey(selectedDate.value))) {
+        selectedDate.value =
+            _safeInitialDate(selectedDate.value, DateTime.now());
+      }
     } catch (_) {}
   }
 
@@ -118,6 +135,9 @@ class AddEditController extends GetxController {
     literController.text =
         value % 1 == 0 ? value.toInt().toString() : value.toString();
     _recalcTotal();
+    final display =
+        value % 1 == 0 ? value.toInt().toString() : value.toString();
+    _tts.speak(TrKeys.ttsLitersSelected.trParams({'liters': display}));
   }
 
   Future<void> pickDate(BuildContext context) async {
@@ -151,7 +171,17 @@ class AddEditController extends GetxController {
     final priceVal =
         double.tryParse(priceController.text) ?? pricePerLiter.value;
 
+    if (!hasSelectedLiters.value && literController.text.trim().isEmpty) {
+      _tts.speak(TrKeys.ttsLitersMissing.tr);
+      Get.snackbar(
+        TrKeys.validLiters.tr,
+        '',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
     if (literVal < 0) {
+      _tts.speak(TrKeys.ttsLitersMissing.tr);
       Get.snackbar(
         TrKeys.validLiters.tr,
         '',
@@ -162,6 +192,17 @@ class AddEditController extends GetxController {
     if (priceVal <= 0) {
       Get.snackbar(
         TrKeys.validPrice.tr,
+        '',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+
+    if (!isEditing.value &&
+        _disabledDates.contains(_dateKey(selectedDate.value))) {
+      _tts.speak(TrKeys.ttsDateExists.tr);
+      Get.snackbar(
+        TrKeys.dateAlreadyExists.tr,
         '',
         snackPosition: SnackPosition.BOTTOM,
       );
@@ -196,6 +237,9 @@ class AddEditController extends GetxController {
         await _firestoreService.addEntry(uid, entry);
       }
 
+      _tts.speak(isEditing.value
+          ? TrKeys.ttsRecordUpdated.tr
+          : TrKeys.ttsRecordSaved.tr);
       Get.back();
       Get.snackbar(
         isEditing.value

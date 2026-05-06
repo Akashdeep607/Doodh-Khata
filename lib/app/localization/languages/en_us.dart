@@ -50,4 +50,14 @@ const Map<String, String> enUS = {
   'no_internet': 'No Internet Connection',
   'no_internet_message': 'Please check your connection and try again.',
   'try_again': 'Try Again',
+  // TTS
+  'tts_add_greeting': 'How much milk did you take today?',
+  'tts_edit_greeting': 'Let\'s update your milk record.',
+  'tts_liters_selected': '@liters liter',
+  'tts_record_saved': 'Milk record has been saved successfully.',
+  'tts_record_updated': 'Milk record has been updated successfully.',
+  'tts_liters_missing': 'Please select the quantity of milk in liters.',
+  'tts_date_missing': 'Please select a date before saving.',
+  'date_already_exists': 'Record already exists for this date',
+  'tts_date_exists': 'A record already exists for the selected date. Please choose a different date.',
 };

@@ -11,13 +11,14 @@ import 'app/constants/app_routes.dart';
 import 'app/localization/app_translations.dart';
 import 'app/services/connectivity_service.dart';
 import 'app/services/locale_service.dart';
-import 'app/views/no_internet/no_internet_overlay.dart';
-import 'app/views/add_edit/add_edit_view.dart';
-import 'app/views/home/home_view.dart';
-import 'app/views/login/login_view.dart';
-import 'app/views/month_detail/month_detail_view.dart';
-import 'app/views/settings/settings_view.dart';
-import 'app/views/splash/splash_view.dart';
+import 'app/services/tts_service.dart';
+import 'app/views/no_internet_overlay.dart';
+import 'app/views/add_edit_view.dart';
+import 'app/views/home_view.dart';
+import 'app/views/login_view.dart';
+import 'app/views/month_detail_view.dart';
+import 'app/views/settings_view.dart';
+import 'app/views/splash_view.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -28,6 +29,7 @@ void main() async {
   final localeService = await LocaleService.init();
   Get.put<LocaleService>(localeService, permanent: true);
   Get.put<ConnectivityService>(ConnectivityService(), permanent: true);
+  Get.put<TtsService>(await TtsService().init(), permanent: true);
   runApp(DoodhKhataApp(
       locale: LocaleService.localeFromCode(localeService.currentCode.value)));
 }
